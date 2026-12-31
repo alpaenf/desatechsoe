@@ -3,6 +3,7 @@
 # Penggunaan:
 #   ./deploy.sh                  # Deploy standar (git pull, composer, npm build, migrate, cache)
 #   ./deploy.sh --no-git         # Lewati git pull (mis. upload arsip manual / SCP / cPanel)
+#   ./deploy.sh --no-composer    # Lewati composer install (jika folder vendor/ sudah diunggah)
 #   ./deploy.sh --no-build       # Lewati npm ci & npm run build (jika aset public/build sudah ada)
 #   ./deploy.sh --seed           # Jalankan db:seed setelah migrate (gunakan hanya saat instalasi awal)
 #   ./deploy.sh --no-down        # Tanpa mode maintenance
@@ -22,6 +23,7 @@ NPM_BIN="${NPM_BIN:-npm}"
 PHP_FPM_SERVICE="${PHP_FPM_SERVICE:-}"
 
 SKIP_GIT=0
+SKIP_COMPOSER=0
 SKIP_BUILD=0
 RUN_SEED=0
 USE_MAINTENANCE=1
@@ -29,12 +31,13 @@ IN_MAINTENANCE=0
 
 for arg in "$@"; do
     case "$arg" in
-        --no-git)   SKIP_GIT=1 ;;
-        --no-build) SKIP_BUILD=1 ;;
-        --seed)     RUN_SEED=1 ;;
-        --no-down)  USE_MAINTENANCE=0 ;;
+        --no-git)      SKIP_GIT=1 ;;
+        --no-composer) SKIP_COMPOSER=1 ;;
+        --no-build)    SKIP_BUILD=1 ;;
+        --seed)        RUN_SEED=1 ;;
+        --no-down)     USE_MAINTENANCE=0 ;;
         -h|--help)
-            sed -n '2,12p' "$0"
+            sed -n '2,13p' "$0"
             exit 0
             ;;
         *)
@@ -69,15 +72,54 @@ require_cmd() {
     fi
 }
 
+COMPOSER_CMD=()
+
+resolve_composer() {
+    if command -v "$COMPOSER_BIN" >/dev/null 2>&1; then
+        COMPOSER_CMD=("$COMPOSER_BIN")
+        return 0
+    fi
+
+    for candidate in \
+        "/opt/cpanel/composer/bin/composer" \
+        "/usr/local/bin/composer" \
+        "$HOME/bin/composer" \
+        "$HOME/.local/bin/composer"; do
+        if [[ -x "$candidate" ]]; then
+            COMPOSER_CMD=("$candidate")
+            return 0
+        fi
+    done
+
+    for phar in "$APP_DIR/composer.phar" "$HOME/composer.phar" "/usr/local/bin/composer.phar"; do
+        if [[ -f "$phar" ]]; then
+            COMPOSER_CMD=("$PHP_BIN" "$phar")
+            return 0
+        fi
+    done
+
+    return 1
+}
+
 log "1/8 Memeriksa prasyarat server"
 if [[ ! -f ".env" ]]; then
     echo "[ERROR] File .env tidak ditemukan di $APP_DIR. Salin .env.example lalu sesuaikan kredensial." >&2
     exit 1
 fi
 require_cmd "$PHP_BIN"
-require_cmd "$COMPOSER_BIN"
+if [[ "$SKIP_COMPOSER" -eq 0 ]]; then
+    if ! resolve_composer; then
+        echo "[ERROR] Perintah 'composer' tidak ditemukan di server (termasuk lokasi umum cPanel)." >&2
+        echo "[INFO] Gunakan 'bash deploy.sh --no-composer' jika folder vendor/ sudah ada, atau isi COMPOSER_BIN=/path/ke/composer." >&2
+        exit 1
+    fi
+fi
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
-    require_cmd "$NPM_BIN"
+    if ! command -v "$NPM_BIN" >/dev/null 2>&1; then
+        echo "[ERROR] Perintah '$NPM_BIN' tidak ditemukan di PATH server." >&2
+        echo "[INFO] Gunakan 'bash deploy.sh --no-build' jika folder public/build/ sudah diunggah dari lokal." >&2
+        exit 1
+    fi
 fi
 if [[ "$SKIP_GIT" -eq 0 && -d ".git" ]]; then
     require_cmd git
@@ -116,12 +158,16 @@ else
     log "4/8 Melewati git pull"
 fi
 
-log "5/8 Memasang dependensi PHP (Composer)"
-"$COMPOSER_BIN" install \
-    --no-dev \
-    --no-interaction \
-    --prefer-dist \
-    --optimize-autoloader
+if [[ "$SKIP_COMPOSER" -eq 0 ]]; then
+    log "5/8 Memasang dependensi PHP (${COMPOSER_CMD[*]})"
+    "${COMPOSER_CMD[@]}" install \
+        --no-dev \
+        --no-interaction \
+        --prefer-dist \
+        --optimize-autoloader
+else
+    log "5/8 Melewati composer install (--no-composer)"
+fi
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
     log "6/8 Membangun aset frontend (Vite)"
