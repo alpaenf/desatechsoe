@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="field1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="field2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D6B57A"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="640" fill="url(#sky)"/>
+
+  <!-- Sun -->
+  <circle cx="1270" cy="140" r="68" fill="#FEF08A" opacity="0.55"/>
+  <circle cx="1270" cy="140" r="46" fill="#FEF9C3"/>
+
+  <!-- Soft clouds -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <ellipse cx="420" cy="118" rx="68" ry="24"/>
+    <ellipse cx="468" cy="106" rx="44" ry="22"/>
+    <ellipse cx="386" cy="112" rx="34" ry="18"/>
+    <ellipse cx="950" cy="96" rx="78" ry="26"/>
+    <ellipse cx="1002" cy="82" rx="48" ry="24"/>
+    <ellipse cx="905" cy="90" rx="38" ry="18"/>
+    <ellipse cx="1430" cy="182" rx="56" ry="18"/>
+    <ellipse cx="1465" cy="172" rx="34" ry="16"/>
+  </g>
+
+  <!-- Distant birds -->
+  <g fill="none" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round" opacity="0.45">
+    <path d="M770 155 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M815 135 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M1130 110 q9 -8 18 0 q9 -8 18 0"/>
+  </g>
+
+  <!-- Distant mountains -->
+  <path d="M0 390 Q240 245 480 350 Q760 220 1050 325 Q1320 200 1600 320 L1600 640 L0 640 Z" fill="url(#hillFar)" opacity="0.65"/>
+
+  <!-- Mid green hills -->
+  <path d="M0 430 Q300 315 620 400 Q920 295 1230 375 Q1440 310 1600 365 L1600 640 L0 640 Z" fill="url(#hillMid)"/>
+
+  <!-- Rice terrace bands -->
+  <path d="M0 465 Q360 395 760 460 Q1140 520 1600 415 L1600 640 L0 640 Z" fill="url(#field1)"/>
+  <path d="M0 518 Q420 465 860 520 Q1240 568 1600 478 L1600 640 L0 640 Z" fill="url(#field2)"/>
+
+  <!-- Terrace contour lines -->
+  <g fill="none" stroke="#15803D" stroke-width="2" opacity="0.28">
+    <path d="M40 500 Q360 442 740 492"/>
+    <path d="M120 558 Q480 515 920 556"/>
+    <path d="M880 508 Q1260 540 1580 458"/>
+  </g>
+
+  <!-- Winding village path -->
+  <path d="M1060 640 Q1130 565 1190 520 Q1270 462 1210 422 Q1175 400 1120 395 L1140 390 Q1225 395 1270 428 Q1340 478 1245 552 Q1185 595 1165 640 Z" fill="url(#road)"/>
+
+  <!-- Background village house left-mid -->
+  <g transform="translate(830,348)">
+    <rect x="20" y="54" width="128" height="62" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+    <rect x="68" y="76" width="26" height="40" rx="2" fill="#92400E"/>
+    <rect x="34" y="72" width="22" height="22" rx="2" fill="#7DD3FC" stroke="#78350F" stroke-width="2"/>
+    <rect x="110" y="72" width="22" height="22" rx="2" fill="#7DD3FC" stroke="#78350F" stroke-width="2"/>
+    <path d="M4 58 L84 12 L164 58 Z" fill="url(#roof)" stroke="#7C2D12" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="78" y="6" width="12" height="10" rx="2" fill="#7C2D12"/>
+  </g>
+
+  <!-- Main Javanese Joglo Balai Desa (right focal point) -->
+  <g transform="translate(1060,295)">
+    <!-- Terrace platform -->
+    <rect x="22" y="148" width="296" height="16" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <rect x="36" y="164" width="268" height="10" rx="2" fill="#CBD5E1"/>
+    <!-- Inner wall -->
+    <rect x="64" y="88" width="212" height="60" fill="#FFFBEB" stroke="#92400E" stroke-width="2"/>
+    <!-- Double wooden door -->
+    <rect x="150" y="102" width="40" height="46" rx="2" fill="#78350F"/>
+    <line x1="170" y1="102" x2="170" y2="148" stroke="#451A03" stroke-width="2"/>
+    <!-- Windows -->
+    <rect x="86" y="104" width="38" height="28" rx="2" fill="#BAE6FD" stroke="#78350F" stroke-width="2"/>
+    <rect x="216" y="104" width="38" height="28" rx="2" fill="#BAE6FD" stroke="#78350F" stroke-width="2"/>
+    <!-- Wooden pendopo pillars -->
+    <rect x="46" y="88" width="10" height="60" fill="#92400E"/>
+    <rect x="116" y="88" width="10" height="60" fill="#92400E"/>
+    <rect x="214" y="88" width="10" height="60" fill="#92400E"/>
+    <rect x="284" y="88" width="10" height="60" fill="#92400E"/>
+    <!-- Joglo lower skirt roof -->
+    <path d="M12 94 L170 36 L328 94 Z" fill="url(#roof)" stroke="#7C2D12" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Joglo tall crown roof -->
+    <path d="M98 48 L170 -6 L242 48 Z" fill="#C2410C" stroke="#7C2D12" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="160" y="-12" width="20" height="8" rx="3" fill="#7C2D12"/>
+  </g>
+
+  <!-- Flagpole beside Balai Desa -->
+  <g transform="translate(1030,305)">
+    <rect x="0" y="0" width="5" height="164" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+    <rect x="-8" y="156" width="21" height="14" rx="2" fill="#CBD5E1"/>
+    <rect x="5" y="8" width="44" height="14" fill="#DC2626"/>
+    <rect x="5" y="22" width="44" height="14" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Trees around village (midground) -->
+  <g>
+    <rect x="780" y="392" width="12" height="60" fill="#78350F"/>
+    <circle cx="786" cy="374" r="34" fill="#15803D"/>
+    <circle cx="764" cy="382" r="24" fill="#16A34A"/>
+    <circle cx="808" cy="384" r="22" fill="#22C55E"/>
+
+    <rect x="1420" y="388" width="14" height="82" fill="#78350F"/>
+    <circle cx="1427" cy="364" r="42" fill="#15803D"/>
+    <circle cx="1400" cy="374" r="28" fill="#16A34A"/>
+    <circle cx="1454" cy="372" r="28" fill="#22C55E"/>
+  </g>
+
+  <!-- Coconut palm tree right foreground -->
+  <g transform="translate(1485,220)">
+    <path d="M18 320 Q-12 190 12 40" fill="none" stroke="#78350F" stroke-width="16" stroke-linecap="round"/>
+    <path d="M18 320 Q-12 190 12 40" fill="none" stroke="#92400E" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 14"/>
+    <g transform="translate(12,42)">
+      <path d="M0 0 Q-62 -28 -116 14 Q-62 4 0 0" fill="#15803D"/>
+      <path d="M0 0 Q-48 -58 -96 -42 Q-46 -22 0 0" fill="#16A34A"/>
+      <path d="M0 0 Q42 -58 98 -34 Q48 -14 0 0" fill="#15803D"/>
+      <path d="M0 0 Q64 -18 112 28 Q58 10 0 0" fill="#16A34A"/>
+      <path d="M0 0 Q20 34 62 70 Q28 24 0 0" fill="#15803D"/>
+      <path d="M0 0 Q-30 34 -68 62 Q-26 24 0 0" fill="#22C55E"/>
+      <circle cx="-6" cy="8" r="7" fill="#78350F"/>
+      <circle cx="6" cy="10" r="7" fill="#92400E"/>
+    </g>
+  </g>
+
+  <!-- Soft bushes along bottom foreground -->
+  <g fill="#16A34A">
+    <circle cx="1360" cy="632" r="56"/>
+    <circle cx="1435" cy="620" r="68"/>
+    <circle cx="1528" cy="614" r="82"/>
+    <circle cx="965" cy="638" r="40"/>
+  </g>
+  <g fill="#15803D">
+    <circle cx="1410" cy="642" r="48"/>
+    <circle cx="1560" cy="636" r="64"/>
+  </g>
+</svg>
