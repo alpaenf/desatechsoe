@@ -60,7 +60,7 @@ function removeFile(index: number) {
 </script>
 
 <template>
-    <div class="rounded-xl border border-dashed border-[#94A3B8] bg-[#F8FAFC] p-4 space-y-3">
+    <div class="@container rounded-xl border border-dashed border-[#94A3B8] bg-[#F8FAFC] p-3.5 sm:p-4 space-y-2.5">
         <input
             :id="id"
             ref="inputRef"
@@ -72,16 +72,16 @@ function removeFile(index: number) {
             @change="handleChange"
         />
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex flex-col @[360px]:flex-row @[360px]:items-center gap-2.5">
             <button
                 type="button"
-                class="min-h-[44px] px-4 rounded-lg bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1D4ED8] active:bg-[#1E40AF] inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+                class="min-h-[44px] w-full @[360px]:w-auto px-4 rounded-lg bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1D4ED8] active:bg-[#1E40AF] inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap transition-colors"
                 @click="triggerPicker"
             >
-                <Upload class="w-4 h-4" aria-hidden="true" />
+                <Upload class="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{{ buttonLabel }}</span>
             </button>
-            <p class="text-sm text-[#475569]">
+            <p class="text-xs @[360px]:text-sm text-[#475569] text-center @[360px]:text-left leading-snug">
                 <template v-if="selectedFiles.length === 0">{{ emptyText }}</template>
                 <template v-else>{{ selectedFiles.length }} berkas dipilih</template>
             </p>
@@ -110,6 +110,6 @@ function removeFile(index: number) {
             </li>
         </ul>
 
-        <p v-if="hint" class="text-xs text-[#64748B]">{{ hint }}</p>
+        <p v-if="hint" class="text-xs text-[#64748B] leading-relaxed">{{ hint }}</p>
     </div>
 </template>

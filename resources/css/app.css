@@ -125,6 +125,30 @@
     }
 }
 
+.overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+    .overflow-x-auto > table {
+        min-width: 640px;
+    }
+
+    .overflow-x-auto > table th {
+        white-space: nowrap;
+    }
+
+    .overflow-x-auto > table th:first-child,
+    .overflow-x-auto > table td:first-child {
+        min-width: 210px;
+        max-width: 280px;
+    }
+
+    .overflow-x-auto > table td {
+        vertical-align: top;
+    }
+}
+
 .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

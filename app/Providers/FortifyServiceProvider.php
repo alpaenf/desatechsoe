@@ -31,7 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(fn (Request $request) => Inertia::render('Auth/Login', [
             'status' => $request->session()->get('status'),
             'canResetPassword' => true,
-            'demoAccounts' => app()->isLocal() ? [
+            'demoAccounts' => (app()->isLocal() || config('app.show_demo_accounts')) ? [
                 ['role' => 'Administrator Sistem', 'scope' => 'Akses Penuh', 'email' => 'admin@desaone.test', 'password' => 'password'],
                 ['role' => 'Kepala Desa', 'scope' => 'Pimpinan', 'email' => 'kades@ciwuni.test', 'password' => 'password'],
                 ['role' => 'Sekretaris Desa', 'scope' => 'Administrasi', 'email' => 'sekdes@ciwuni.test', 'password' => 'password'],

@@ -37,4 +37,16 @@ class PublicPolishTest extends TestCase
                 ->where('status', 404)
             );
     }
+
+    public function test_demo_accounts_visibility_respects_config_flag(): void
+    {
+        config(['app.show_demo_accounts' => true]);
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Auth/Login')
+                ->has('demoAccounts', 9)
+            );
+    }
 }
